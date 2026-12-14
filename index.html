@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ôn Tập Kiến Thức</title>
+<style>
+:root{
+  --blue:#0a84ff; --green:#30d158; --red:#ff453a; --orange:#ff9f0a;
+  --purple:#bf5af2; --yellow:#ffd60a;
+  --text:#f5f5f7; --text-dim:rgba(245,245,247,.62); --text-mute:rgba(245,245,247,.42);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI',system-ui,'Be Vietnam Pro',sans-serif;
+  color:var(--text); background:#000; overflow-x:hidden; position:relative;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ===== WALLPAPER ===== */
+.wallpaper{
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse 1400px 800px at 15% -10%, rgba(10,132,255,.55), transparent 60%),
+    radial-gradient(1200px 900px at 90% 10%, rgba(191,90,242,.42), transparent 60%),
+    radial-gradient(1000px 700px at 50% 110%, rgba(255,159,10,.30), transparent 60%),
+    radial-gradient(800px 600px at 0% 90%, rgba(48,209,88,.22), transparent 60%),
+    linear-gradient(180deg, #05060a 0%, #12081f 50%, #05060a 100%);
+}
+.orb{position:fixed; border-radius:50%; filter:blur(90px); pointer-events:none; z-index:1; will-change:transform; opacity:.85; transform:translateZ(0);}
+.orb-1{width:520px;height:520px;background:radial-gradient(circle,rgba(10,132,255,.65),transparent 70%);top:-180px;left:-120px;animation:f1 26s ease-in-out infinite}
+.orb-2{width:600px;height:600px;background:radial-gradient(circle,rgba(191,90,242,.55),transparent 70%);bottom:-220px;right:-150px;animation:f2 32s ease-in-out infinite}
+.orb-3{width:420px;height:420px;background:radial-gradient(circle,rgba(255,159,10,.45),transparent 70%);top:38%;left:52%;animation:f3 24s ease-in-out infinite}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(90px,60px) scale(1.12)}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-110px,-90px) scale(1.15)}}
+@keyframes f3{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) translate(50px,-50px) scale(.9)}}
+
+.grid-overlay{
+  position:fixed; inset:0; z-index:2; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at center, black 25%, transparent 78%);
+  mask-image:radial-gradient(ellipse at center, black 25%, transparent 78%);
+}
+.sparkle{position:fixed; z-index:3; pointer-events:none; color:rgba(255,255,255,.55); font-size:14px; text-shadow:0 0 12px rgba(255,255,255,.6); animation:twinkle 4s ease-in-out infinite;}
+.sparkle-1{top:14%; left:8%}
+.sparkle-2{top:22%; right:12%; font-size:10px; animation-delay:1.5s}
+.sparkle-3{bottom:18%; left:14%; font-size:12px; animation-delay:.8s}
+.sparkle-4{top:60%; right:8%; font-size:11px; animation-delay:2.2s}
+.sparkle-5{bottom:10%; right:22%; font-size:9px; animation-delay:3s}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8) rotate(0)}50%{opacity:.9;transform:scale(1.15) rotate(20deg)}}
+
+/* ===== APP ===== */
+.app{position:relative;z-index:10;max-width:800px;margin:0 auto;padding:36px 20px 30px}
+
+/* ===== HEADER ===== */
+.header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:#fff;background:linear-gradient(135deg,#0a84ff,#bf5af2);box-shadow:0 8px 24px rgba(10,132,255,.45), inset 0 1px 0 rgba(255,255,255,.3);}
+.brand-title{font-size:20px;font-weight:700;margin:0;letter-spacing:-.02em;color:#fff}
+.brand-sub{font-size:12px;color:var(--text-dim);margin-top:2px;letter-spacing:.03em}
+.creator-pill{font-size:12px;color:var(--text-dim);padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid var(--line);}
+.creator-pill strong{color:#fff;font-weight:600}
+
+/* ===== WINDOW ===== */
+.window{
+  position:relative;
+  background:rgba(30,30,34,.65);
+  backdrop-filter:blur(50px) saturate(180%);
+  -webkit-backdrop-filter:blur(50px) saturate(180%);
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 30px 80px rgba(0,0,0,.65), 0 0 0 .5px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08);
+  overflow:hidden;
+  isolation:isolate;
+  transform:translateZ(0);
+  animation:winIn .5s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes winIn{from{opacity:0;transform:translateZ(0) scale(.97) translateY(10px)}to{opacity:1;transform:translateZ(0)}}
+.hidden{display:none!important}
+
+.titlebar{display:flex;align-items:center;gap:10px;padding:13px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--line-2);}
+.dots{display:flex;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;border:.5px solid rgba(0,0,0,.25)}
+.dot-close{background:#ff5f57}
+.dot-minimize{background:#febc2e}
+.dot-maximize{background:#28c840}
+.window-title{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--text-dim);letter-spacing:.01em;margin-left:-52px;}
+.mini-btn{font-family:inherit;font-size:12px;font-weight:500;color:var(--text-dim);padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;transition:background-color .15s, color .15s;user-select:none;-webkit-user-select:none;touch-action:manipulation;}
+
+.content{padding:32px}
+
+/* ===== INTRO ===== */
+.intro-content{text-align:center}
+.intro-content h2{font-size:26px;font-weight:700;margin:0 0 12px;letter-spacing:-.02em;background:linear-gradient(135deg,#fff 0%,#9dc3ff 60%,#bf5af2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.intro-content > p{color:var(--text-dim);line-height:1.65;max-width:520px;margin:0 auto 24px;font-size:15px;}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:540px;margin:0 auto 28px;}
+.feature-card{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line-2);text-align:left;font-size:13.5px;color:var(--text);}
+.feature-icon{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:16px;flex-shrink:0;background:linear-gradient(135deg,rgba(10,132,255,.25),rgba(191,90,242,.25));border:1px solid rgba(255,255,255,.1);}
+.feature-text{font-weight:500;line-height:1.35}
+.feature-text small{display:block;color:var(--text-mute);font-size:11px;font-weight:400;margin-top:2px}
+
+/* ===== BUTTON ===== */
+.btn{font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.005em;padding:13px 32px;border-radius:12px;border:none;cursor:pointer;color:#fff;background:linear-gradient(180deg,#0a84ff 0%,#0062cc 100%);box-shadow:0 4px 14px rgba(10,132,255,.45), inset 0 1px 0 rgba(255,255,255,.25), 0 0 0 .5px rgba(0,0,0,.4);transition:transform .15s, box-shadow .15s;user-select:none;-webkit-user-select:none;touch-action:manipulation;}
+.btn:active{transform:scale(.985)}
+
+/* ===== QUIZ ===== */
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-dim);margin-bottom:10px;letter-spacing:.01em;}
+#scoreLive{color:#9dc3ff;font-weight:600}
+
+.progress-track{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:22px;}
+.progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0a84ff,#5ac8fa);box-shadow:0 0 10px rgba(10,132,255,.7);transition:width .4s ease;}
+
+.q-type-badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;margin-bottom:12px;text-transform:uppercase;}
+.q-type-badge.mc{background:rgba(10,132,255,.18);color:#5ac8fa;border:1px solid rgba(10,132,255,.35)}
+.q-type-badge.tf{background:rgba(255,159,10,.18);color:#ffb340;border:1px solid rgba(255,159,10,.4)}
+
+.q-context{font-size:12px;color:var(--text-mute);font-weight:500;margin-bottom:8px;letter-spacing:.02em;}
+.question-text{font-size:19px;line-height:1.5;font-weight:600;letter-spacing:-.01em;margin-bottom:4px;color:#fff;white-space:pre-line;}
+.question-text.long{font-size:15.5px;line-height:1.6;font-weight:500}
+
+/* ===== IMAGE / TABLE BOX ===== */
+.q-image{
+  margin: 16px 0 18px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--line-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+}
+.q-image svg{
+  max-width: 100%;
+  max-height: 360px;
+  height: auto;
+  width: auto;
+  display: block;
+}
+.q-image.hidden{display:none}
+
+.data-table{
+  width: 100%;
+  max-width: 520px;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #fff;
+}
+.data-table th, .data-table td{
+  border: 1px solid rgba(255,255,255,.18);
+  padding: 7px 10px;
+  text-align: left;
+}
+.data-table th{
+  background: rgba(10,132,255,.18);
+  font-weight: 600;
+}
+.data-table td:first-child{
+  font-style: italic;
+  color: rgba(255,255,255,.88);
+}
+.data-table tr:nth-child(even) td{
+  background: rgba(255,255,255,.025);
+}
+
+.options{display:grid;gap:10px;margin-top:18px}
+.option{display:flex;align-items:center;gap:13px;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-family:inherit;font-size:14.5px;line-height:1.5;color:#fff;text-align:left;width:100%;transition:background-color .15s, border-color .15s, box-shadow .15s, transform .15s;-webkit-appearance:none;appearance:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transform:translateZ(0);}
+.option .badge{width:28px;height:28px;flex:0 0 28px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:rgba(255,255,255,.10);color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.08);}
+.option.correct{background:rgba(48,209,88,.15);border-color:rgba(48,209,88,.55);box-shadow:0 0 0 3px rgba(48,209,88,.12);}
+.option.correct .badge{background:rgba(48,209,88,.3);color:#a8ffbc;border-color:rgba(48,209,88,.5)}
+.option.wrong{background:rgba(255,69,58,.13);border-color:rgba(255,69,58,.55);animation:shake .38s;}
+.option.wrong .badge{background:rgba(255,69,58,.3);color:#ffb3ae;border-color:rgba(255,69,58,.5)}
+.option.disabled{pointer-events:none}
+@keyframes shake{0%,100%{transform:translateZ(0) translateX(0)}25%{transform:translateZ(0) translateX(-5px)}75%{transform:translateZ(0) translateX(5px)}}
+
+.feedback{margin-top:18px;padding:16px 18px;border-radius:12px;font-size:14.5px;display:none;}
+.feedback.show{display:block;animation:fbIn .25s ease}
+@keyframes fbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.feedback.ok{background:rgba(48,209,88,.10);border:1px solid rgba(48,209,88,.35)}
+.feedback.no{background:rgba(255,69,58,.09);border:1px solid rgba(255,69,58,.35)}
+.fb-title{font-weight:700;font-size:15px;margin-bottom:4px}
+.feedback.ok .fb-title{color:#a8ffbc}
+.feedback.no .fb-title{color:#ffb3ae}
+.fb-body{color:rgba(255,255,255,.82);line-height:1.55}
+.fb-ans{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.15)}
+.fb-ans strong{color:#fff;background:rgba(255,255,255,.12);padding:3px 9px;border-radius:6px;font-weight:600}
+.fb-hint{margin-top:8px;font-size:12px;color:var(--text-mute);letter-spacing:.02em}
+
+.next-row{margin-top:14px;display:flex;justify-content:flex-end}
+.next-btn{font-family:inherit;font-size:13.5px;font-weight:600;padding:10px 20px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;transition:background-color .15s, border-color .15s, transform .15s;display:inline-flex;align-items:center;gap:6px;user-select:none;-webkit-user-select:none;touch-action:manipulation;}
+.next-btn:active{transform:scale(.98)}
+.next-btn.hidden{display:none}
+
+@media (hover:hover) and (pointer:fine){
+  .mini-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(10,132,255,.55),inset 0 1px 0 rgba(255,255,255,.25),0 0 0 .5px rgba(0,0,0,.4)}
+  .feature-card:hover{background:rgba(255,255,255,.07);border-color:var(--line);transform:translateY(-1px)}
+  .option:hover:not(.disabled){background:rgba(10,132,255,.12);border-color:rgba(10,132,255,.4);transform:translateZ(0) translateY(-1px)}
+  .next-btn:hover{background:rgba(10,132,255,.35);border-color:rgba(10,132,255,.55);transform:translateX(2px)}
+}
+
+/* ===== RESULT ===== */
+.result-content{text-align:center;padding:44px 32px}
+.score-ring{width:170px;height:170px;border-radius:50%;margin:0 auto 22px;background:conic-gradient(#0a84ff calc(var(--pct)*1%), rgba(255,255,255,.08) 0);display:grid;place-items:center;position:relative;transition:background 1s ease;box-shadow:0 12px 40px rgba(10,132,255,.35);}
+.score-ring::before{content:"";position:absolute;inset:10px;border-radius:50%;background:#1c1c1e}
+.score-ring .num{position:relative;font-size:40px;font-weight:700;color:#fff;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+.result-content h2{font-size:26px;font-weight:700;margin:0 0 10px;letter-spacing:-.02em;color:#fff}
+.result-content > p{color:var(--text-dim);line-height:1.65;max-width:460px;margin:0 auto 6px;font-size:15px}
+.result-score{font-size:14px;color:var(--text-dim);margin:14px 0 28px}
+.result-score strong{color:#9dc3ff;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+
+.footer{text-align:center;padding:30px 10px 10px;font-size:12px;color:var(--text-mute);letter-spacing:.04em;}
+.footer strong{color:#9dc3ff;font-weight:600}
+
+@media (max-width:768px){
+  .window{background:rgba(26,26,30,.94);backdrop-filter:none;-webkit-backdrop-filter:none;}
+  .orb{filter:blur(70px);opacity:.7}
+  .grid-overlay{display:none}
+}
+@media(max-width:600px){
+  .app{padding:24px 14px 20px}
+  .header{gap:10px}
+  .brand-icon{width:40px;height:40px;font-size:19px;border-radius:10px}
+  .brand-title{font-size:18px}
+  .creator-pill{font-size:11px;padding:6px 12px}
+  .content{padding:22px 18px}
+  .intro-content h2{font-size:22px}
+  .feature-grid{grid-template-columns:1fr;gap:8px}
+  .feature-card{padding:11px 13px;font-size:13px}
+  .question-text{font-size:16.5px}
+  .question-text.long{font-size:14px}
+  .q-image{padding:8px;margin:12px 0}
+  .q-image svg{max-height:260px}
+  .data-table{font-size:11.5px}
+  .data-table th, .data-table td{padding:5px 6px}
+  .option{font-size:14px;padding:12px 14px;gap:11px}
+  .option .badge{width:26px;height:26px;flex:0 0 26px;font-size:12px}
+  .result-content{padding:34px 20px}
+  .score-ring{width:140px;height:140px}
+  .score-ring .num{font-size:34px}
+  .window-title{margin-left:-44px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="wallpaper"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="grid-overlay"></div>
+<div class="sparkle sparkle-1">✦</div>
+<div class="sparkle sparkle-2">✧</div>
+<div class="sparkle sparkle-3">✦</div>
+<div class="sparkle sparkle-4">✧</div>
+<div class="sparkle sparkle-5">✦</div>
+
+<div class="app">
+
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <h1 class="brand-title">Ôn Tập Kiến Thức</h1>
+        <div class="brand-sub">Sinh học 11 · Học kì I</div>
+      </div>
+    </div>
+    <div class="creator-pill">Creater <strong>Tphat JQK</strong></div>
+  </header>
+
+  <section id="intro" class="window">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-minimize"></span>
+        <span class="dot dot-maximize"></span>
+      </div>
+      <div class="window-title">Giới thiệu</div>
+    </div>
+    <div class="content intro-content">
+      <h2>Chào mừng đến phòng ôn tập</h2>
+      <p>Không gian ôn tập Sinh học 11 bám sát nguyên văn đề cương HKI. Mỗi lần làm, câu hỏi và đáp án được xáo trộn ngẫu nhiên. Các câu có hình/bảng số liệu hiển thị ngay trong đề.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <div class="feature-text">Trắc nghiệm 4 đáp án<small>A · B · C · D xáo ngẫu nhiên</small></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text">Câu hỏi Đúng / Sai<small>Mỗi nhận định tách riêng</small></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🖼️</div>
+          <div class="feature-text">Hình & bảng số liệu<small>Câu 10, 12 (B9) · 16, 17 (B10)</small></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <div class="feature-text">Phản hồi tức thì<small>An ủi khi sai · khen khi đúng</small></div>
+        </div>
+      </div>
+      <button class="btn" id="startBtn">Bắt đầu ôn tập</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="window hidden">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-minimize"></span>
+        <span class="dot dot-maximize"></span>
+      </div>
+      <div class="window-title">Đang làm bài</div>
+      <button class="mini-btn" id="resetBtn">↺ Làm lại</button>
+    </div>
+    <div class="content">
+      <div class="quiz-meta">
+        <span id="qCounter">Câu 1 / 63</span>
+        <span id="scoreLive">Điểm: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="q-type-badge" id="qTypeBadge"></div>
+      <div class="question-text" id="questionText"></div>
+      <div class="q-image hidden" id="qImage"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="next-row"><button class="next-btn hidden" id="nextBtn">Câu tiếp theo →</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="window hidden">
+    <div class="titlebar">
+      <div class="dots">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-minimize"></span>
+        <span class="dot dot-maximize"></span>
+      </div>
+      <div class="window-title">Kết quả</div>
+    </div>
+    <div class="content result-content">
+      <div class="score-ring" id="scoreRing"><span class="num">0%</span></div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultMsg"></p>
+      <div class="result-score">Bạn đúng <strong id="resultScore">0/63</strong> câu</div>
+      <button class="btn" id="retryBtn">Làm lại từ đầu</button>
+    </div>
+  </section>
+
+  <footer class="footer">© <strong>Tphat JQK</strong> · Ôn Tập Kiến Thức</footer>
+</div>
+
+<script>
+/* ==================== HÌNH ẢNH & BẢNG (SVG/HTML) ==================== */
+const SVG_CHAU_CHAU = `
+<svg viewBox="0 0 460 290" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a84ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#0a84ff" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path d="M 55 95 L 66 258 Q 66 265 76 265 L 174 265 Q 184 265 184 258 L 195 95" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 60 148 L 67 258 Q 67 264 76 264 L 174 264 Q 183 264 183 258 L 190 148 Z" fill="url(#waterG)"/>
+    <ellipse cx="125" cy="148" rx="65" ry="5" fill="rgba(10,132,255,.55)"/>
+    <g transform="translate(125, 152) rotate(-90)">
+      <ellipse cx="0" cy="0" rx="28" ry="11" fill="#7cb342" stroke="#558b2f" stroke-width="1.5"/>
+      <circle cx="-35" cy="0" r="9" fill="#8bc34a" stroke="#558b2f" stroke-width="1.5"/>
+      <circle cx="-38" cy="-3" r="2" fill="#1b1b1b"/>
+      <line x1="-42" y1="-5" x2="-52" y2="-12" stroke="#558b2f" stroke-width="1"/>
+      <line x1="-42" y1="5" x2="-52" y2="12" stroke="#558b2f" stroke-width="1"/>
+      <path d="M -15 -10 L -22 -22 L -18 -28" stroke="#558b2f" stroke-width="1.2" fill="none"/>
+      <path d="M 0 -11 L -2 -24 L 2 -30" stroke="#558b2f" stroke-width="1.2" fill="none"/>
+      <path d="M 15 -10 L 22 -22 L 20 -28" stroke="#558b2f" stroke-width="1.2" fill="none"/>
+      <path d="M 12 -10 L 28 -20 L 32 -28" stroke="#558b2f" stroke-width="1.5" fill="none"/>
+    </g>
+    <text x="125" y="284" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Cốc 1</text>
+    <text x="125" y="300" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="10">Ngâm phần đầu</text>
+  </g>
+  <g transform="translate(230,0)">
+    <path d="M 55 95 L 66 258 Q 66 265 76 265 L 174 265 Q 184 265 184 258 L 195 95" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 60 148 L 67 258 Q 67 264 76 264 L 174 264 Q 183 264 183 258 L 190 148 Z" fill="url(#waterG)"/>
+    <ellipse cx="125" cy="148" rx="65" ry="5" fill="rgba(10,132,255,.55)"/>
+    <g transform="translate(125, 152) rotate(90)">
+      <ellipse cx="0" cy="0" rx="28" ry="11" fill="#7cb342" stroke="#558b2f" stroke-width="1.5"/>
+      <circle cx="-35" cy="0" r="9" fill="#8bc34a" stroke="#558b2f" stroke-width="1.5"/>
+      <circle cx="-38" cy="-3" r="2" fill="#1b1b1b"/>
+      <line x1="-42" y1="-5" x2="-52" y2="-12" stroke="#558b2f" stroke-width="1"/>
+      <line x1="-42" y1="5" x2="-52" y2="12" stroke="#558b2f" stroke-width="1"/>
+      <path d="M -15 -10 L -22 -22 L -18 -28" stroke="#558b2f" stroke-width="1.2" fill="none"/>
+      <path d="M 0 -11 L -2 -24 L 2 -30" stroke="#558b2f" stroke-width="1.2" fill="none"/>
+      <path d="M 15 -10 L 22 -22 L 20 -28" stroke="#558b2f" stroke-width="1.2" fill="none"/>
+      <path d="M 12 -10 L 28 -20 L 32 -28" stroke="#558b2f" stroke-width="1.5" fill="none"/>
+    </g>
+    <text x="125" y="284" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Cốc 2</text>
+    <text x="125" y="300" text-anchor="middle" fill="rgba(255,255,255,.6)" font-size="10">Ngâm phần bụng</text>
+  </g>
+</svg>`;
+
+const SVG_HO_HAP_CON_TRUNG = `
+<svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#3ecf8e"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#ff6b6b"/>
+    </marker>
+  </defs>
+  <ellipse cx="250" cy="150" rx="195" ry="105" fill="rgba(120,180,220,.08)" stroke="rgba(120,180,220,.55)" stroke-width="2"/>
+  <text x="250" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Quá trình trao đổi khí ở côn trùng</text>
+  <text x="250" y="48" text-anchor="middle" fill="rgba(255,255,255,.55)" font-size="10">Bề mặt cơ thể (thành bụng) · Lỗ thở · Ống khí · Tế bào</text>
+  <circle cx="70" cy="150" r="6" fill="#ff9f0a" stroke="#fff" stroke-width="1.5"/>
+  <text x="70" y="175" text-anchor="middle" fill="#ffb340" font-size="10" font-weight="600">Lỗ thở</text>
+  <circle cx="430" cy="150" r="6" fill="#ff9f0a" stroke="#fff" stroke-width="1.5"/>
+  <text x="430" y="175" text-anchor="middle" fill="#ffb340" font-size="10" font-weight="600">Lỗ thở</text>
+  <line x1="76" y1="150" x2="195" y2="118" stroke="#5ac8fa" stroke-width="3" stroke-linecap="round"/>
+  <line x1="76" y1="150" x2="195" y2="182" stroke="#5ac8fa" stroke-width="3" stroke-linecap="round"/>
+  <line x1="195" y1="118" x2="245" y2="98" stroke="#5ac8fa" stroke-width="2" stroke-linecap="round"/>
+  <line x1="195" y1="182" x2="245" y2="202" stroke="#5ac8fa" stroke-width="2" stroke-linecap="round"/>
+  <line x1="195" y1="118" x2="245" y2="150" stroke="#5ac8fa" stroke-width="2" stroke-linecap="round"/>
+  <line x1="195" y1="182" x2="245" y2="150" stroke="#5ac8fa" stroke-width="2" stroke-linecap="round"/>
+  <line x1="424" y1="150" x2="305" y2="118" stroke="#5ac8fa" stroke-width="3" stroke-linecap="round"/>
+  <line x1="424" y1="150" x2="305" y2="182" stroke="#5ac8fa" stroke-width="3" stroke-linecap="round"/>
+  <line x1="305" y1="118" x2="255" y2="98" stroke="#5ac8fa" stroke-width="2" stroke-linecap="round"/>
+  <line x1="305" y1="182" x2="255" y2="202" stroke="#5ac8fa" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="250" cy="98" r="18" fill="rgba(62,207,142,.28)" stroke="#3ecf8e" stroke-width="1.8"/>
+  <circle cx="250" cy="202" r="18" fill="rgba(62,207,142,.28)" stroke="#3ecf8e" stroke-width="1.8"/>
+  <circle cx="250" cy="150" r="18" fill="rgba(62,207,142,.28)" stroke="#3ecf8e" stroke-width="1.8"/>
+  <text x="250" y="102" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">Tế bào</text>
+  <text x="250" y="206" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">Tế bào</text>
+  <text x="250" y="154" text-anchor="middle" fill="#fff" font-size="9" font-weight="600">Tế bào</text>
+  <path d="M 18 130 L 60 145" stroke="#3ecf8e" stroke-width="2.2" fill="none" marker-end="url(#arrG)"/>
+  <text x="20" y="122" fill="#3ecf8e" font-size="12" font-weight="700">O₂</text>
+  <path d="M 60 165 L 18 180" stroke="#ff6b6b" stroke-width="2.2" fill="none" marker-end="url(#arrR)"/>
+  <text x="14" y="196" fill="#ff6b6b" font-size="12" font-weight="700">CO₂</text>
+  <path d="M 482 130 L 440 145" stroke="#3ecf8e" stroke-width="2.2" fill="none" marker-end="url(#arrG)"/>
+  <text x="462" y="122" fill="#3ecf8e" font-size="12" font-weight="700">O₂</text>
+  <path d="M 440 165 L 482 180" stroke="#ff6b6b" stroke-width="2.2" fill="none" marker-end="url(#arrR)"/>
+  <text x="466" y="196" fill="#ff6b6b" font-size="12" font-weight="700">CO₂</text>
+  <line x1="140" y1="278" x2="170" y2="278" stroke="#5ac8fa" stroke-width="3"/>
+  <text x="176" y="282" fill="rgba(255,255,255,.75)" font-size="11">Ống khí</text>
+  <circle cx="248" cy="278" r="5" fill="#ff9f0a"/>
+  <text x="258" y="282" fill="rgba(255,255,255,.75)" font-size="11">Lỗ thở</text>
+  <circle cx="336" cy="278" r="6" fill="rgba(62,207,142,.6)" stroke="#3ecf8e" stroke-width="1.5"/>
+  <text x="348" y="282" fill="rgba(255,255,255,.75)" font-size="11">Tế bào</text>
+</svg>`;
+
+const SVG_TUAN_HOAN_HO = `
+<svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="rgba(255,255,255,.85)"/>
+    </marker>
+  </defs>
+  <ellipse cx="230" cy="42" rx="42" ry="22" fill="#8e9aaf" stroke="#fff" stroke-width="2"/>
+  <ellipse cx="230" cy="42" rx="26" ry="12" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/>
+  <text x="230" y="84" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Tim</text>
+  <path d="M 272 42 L 350 42 Q 370 42 370 62 L 370 165 Q 370 185 350 185 L 275 185" 
+        fill="none" stroke="rgba(255,255,255,.75)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 272 42 L 350 42 Q 370 42 370 62 L 370 165 Q 370 185 350 185 L 275 185" 
+        fill="none" stroke="#5ac8fa" stroke-width="4" stroke-linecap="round" marker-end="url(#arrW)"/>
+  <text x="395" y="190" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">[A]</text>
+  <path d="M 188 42 L 110 42 Q 90 42 90 62 L 90 165 Q 90 185 110 185 L 185 185" 
+        fill="none" stroke="rgba(255,255,255,.75)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 185 185 L 110 185 Q 90 185 90 165 L 90 62 Q 90 42 110 42 L 188 42" 
+        fill="none" stroke="#ff9f0a" stroke-width="4" stroke-linecap="round" marker-end="url(#arrW)"/>
+  <text x="65" y="190" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">[B]</text>
+  <rect x="155" y="140" width="150" height="115" rx="18" fill="rgba(142,154,175,.22)" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="230" y="128" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="13" font-weight="600">Dịch tuần hoàn</text>
+  <g fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.6)" stroke-width="1.4">
+    <circle cx="185" cy="168" r="12"/>
+    <circle cx="230" cy="162" r="12"/>
+    <circle cx="275" cy="168" r="12"/>
+    <circle cx="185" cy="208" r="12"/>
+    <circle cx="230" cy="204" r="12"/>
+    <circle cx="275" cy="208" r="12"/>
+  </g>
+  <text x="230" y="276" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Tế bào</text>
+</svg>`;
+
+const TABLE_CAU17 = `
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Thông số</th>
+      <th>Đối chứng (trước luyện tập)</th>
+      <th>Khi luyện tập thể dục</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Huyết áp tâm thu</td><td>110 mm Hg</td><td>145 mm Hg</td></tr>
+    <tr><td>Huyết áp tâm trương</td><td>70 mm Hg</td><td>60 mm Hg</td></tr>
+    <tr><td>Nhịp tim</td><td>75 nhịp/phút</td><td>130 nhịp/phút</td></tr>
+    <tr><td>Thể tích tâm thu</td><td>80 mL</td><td>110 mL</td></tr>
+    <tr><td>P<sub>O2</sub> động mạch</td><td>100 mm Hg</td><td>100 mm Hg</td></tr>
+    <tr><td>P<sub>O2</sub> tĩnh mạch</td><td>40 mm Hg</td><td>25 mm Hg</td></tr>
+  </tbody>
+</table>`;
+
+/* ==================== DỮ LIỆU ĐỀ CƯƠNG CHUẨN ==================== */
+const questions = [
+  /* ========== BÀI 8: DINH DƯỠNG VÀ TIÊU HOÁ ========== */
+  { type:"mc", q:"Quá trình dinh dưỡng gồm các giai đoạn là?",
+    options:["Lấy thức ăn, nhai, hấp thu, đồng hóa, thải chất cặn bã",
+             "Lấy thức ăn, tiêu biến, hấp thu, đồng hóa, thải chất cặn bã",
+             "Lấy thức ăn, tiêu hóa, hấp thu, dị hóa, thải chất cặn bã",
+             "Lấy thức ăn, tiêu hóa, hấp thu, đồng hóa, thải chất cặn bã"], answer:3 },
+
+  { type:"mc", q:"Cho các chất sau:\n1. Oxygen\n2. Carbon dioxide\n3. Chất dinh dưỡng\n4. Nước uống\n5. Năng lượng nhiệt\n6. Chất thải\n\nTrong quá trình trao đổi chất ở người, cơ thể người thu nhận những chất nào?",
+    options:["2, 4, 6","1, 3, 4","1, 3, 5","1, 4, 5"], answer:1 },
+
+  { type:"mc", q:"Ở động vật có ống tiêu hóa, thức ăn được tiêu hóa bằng hình thức nào sau đây?",
+    options:["Thức ăn được tiêu hóa ngoại bào.",
+             "Thức ăn được tiêu hóa nội bào.",
+             "Thức ăn được tiêu hóa ngoại bào và tiêu hóa nội bào.",
+             "Một số thức ăn tiêu hóa nội bào, còn lại tiêu hóa ngoại bào."], answer:0 },
+
+  { type:"mc", q:"Ở động vật có túi tiêu hóa, thức ăn được tiêu hóa bằng hình thức nào sau đây?",
+    options:["Tiêu hóa ngoại bào.",
+             "Một số tiêu hóa nội bào, còn lại tiêu hóa ngoại bào.",
+             "Tiêu hóa ngoại bào và tiêu hóa nội bào.",
+             "Tiêu hóa nội bào."], answer:2 },
+
+  { type:"mc", q:"Ở động vật chưa có cơ quan tiêu hóa thì",
+    options:["Thức ăn được tiêu hóa ngoại bào.",
+             "Thức ăn được tiêu hóa nội bào.",
+             "Thức ăn được tiêu hóa ngoại bào và tiêu hóa nội bào.",
+             "Một số thức ăn tiêu hóa nội bào, còn lại tiêu hóa ngoại bào."], answer:1 },
+
+  { type:"mc", q:"Trong ống tiêu hóa của người, các cơ quan tiêu hóa được sắp theo thứ tự",
+    options:["miệng → ruột non → dạ dày → hầu → ruột già → hậu môn",
+             "miệng → thực quản → dạ dày → ruột non → ruột già → hậu môn",
+             "miệng → ruột non → thực quản → dạ dày → ruột già → hậu môn",
+             "miệng → dạ dày → ruột non → thực quản → ruột già → hậu môn"], answer:1 },
+
+  { type:"mc", q:"Thức ăn đang nhai ở miệng thì đang xảy ra tiêu hóa nào?",
+    options:["Cơ học và hóa học","Chỉ cơ học","Ngoại bào","Chỉ hóa học"], answer:0 },
+
+  { type:"mc", q:"Ở loài động vật nào sau đây chỉ có hình thức tiêu hoá nội bào (tiêu hóa thức ăn bên trong tế bào)?",
+    options:["Trùng giày","Cá","Ruột khoang","Ruột khoang, cá và trùng giày"], answer:0 },
+
+  { type:"mc", q:"Ở loài động vật nào có hình thức tiêu hóa bằng túi tiêu hóa?",
+    options:["Châu chấu","Gà","Thủy tức","Thỏ"], answer:2 },
+
+  { type:"mc", q:"Diều ở các loài động vật thuộc lớp chim được hình thành từ bộ phận nào của ống tiêu hoá?",
+    options:["Diều được hình thành từ tuyến nước bọt.",
+             "Diều được hình thành từ khoang miệng",
+             "Diều được hình thành từ thực quản",
+             "Diều được hình thành từ dạ dày."], answer:2 },
+
+  { type:"mc", q:"Ở người, giai đoạn chất dinh dưỡng đi qua các tế bào biểu mô của lông ruột để vào mạch máu và mạch bạch huyết là giai đoạn nào của quá trình dinh dưỡng?",
+    options:["Lấy thức ăn.","Tiêu hoá thức ăn.","Hấp thụ chất dinh dưỡng.","Đồng hoá các chất."], answer:2 },
+
+  { type:"mc", q:"Ở người, giai đoạn chất dinh dưỡng đi qua các tế bào biểu mô của lông ruột để vào mạch máu và mạch bạch huyết là giai đoạn nào của quá trình dinh dưỡng?",
+    options:["Lấy thức ăn.","Tiêu hoá thức ăn.","Hấp thụ chất dinh dưỡng.","Đồng hoá các chất."], answer:2 },
+
+  { type:"mc", q:"Táo bón là triệu chứng thường gặp, dù ở bất kỳ đối tượng hay độ tuổi nào. Đặc biệt trong xã hội hiện nay, tình trạng này đang có xu hướng gia tăng do sự thiếu cân bằng ở chế độ sinh hoạt và thực đơn dinh dưỡng của mỗi người. Nguyên nhân gây táo bón có thể do .....(1).....\nTừ/Cụm từ (1) là:",
+    options:["Ăn ít chất xơ","Uống đủ nước","Siêng năng vận động","Không nhịn đại tiện"], answer:0 },
+
+  { type:"mc", q:"Sự tiến hóa của các hình thức tiêu hóa diễn ra như thế nào?",
+    options:["Tiêu hóa nội bào → Tiêu hóa nội bào kết hợp với ngoại bào → Tiêu hóa ngoại bào",
+             "Tiêu hóa nội bào → Tiêu hóa nội bào kết hợp với ngoại bào → Tiêu hóa nội bào",
+             "Tiêu hóa nội bào → Tiêu hóa ngoại bào → Tiêu hóa nội bào kết hợp với ngoại bào",
+             "Tiêu hóa nội bào kết hợp với ngoại bào → Tiêu hóa nội bào → Tiêu hóa ngoại bào"], answer:0 },
+
+  { type:"tf", context:"Khi nói về tiêu hóa ở động vật", q:"Lysosome là bào quan giúp tiêu hóa ngoại bào.", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Khi nói về tiêu hóa ở động vật", q:"Trong ruột non chủ yếu là tiêu hóa hóa học.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Khi nói về tiêu hóa ở động vật", q:"Tiêu hóa nội bào và tiêu hóa ngoại bào đều có quá trình tiêu hóa hóa học của các enzyme tiêu hóa.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Khi nói về tiêu hóa ở động vật", q:"Trong túi tiêu hóa, thức ăn được đưa vào và chất thải được đưa ra qua miệng.", options:["Đúng","Sai"], answer:0 },
+
+  { type:"tf", context:"Về dinh dưỡng và tiêu hóa ở động vật", q:"Bệnh giun sán có thể đến từ nguyên nhân do vệ sinh cá nhân không sạch sẽ hoặc vệ sinh môi trường không tốt", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Về dinh dưỡng và tiêu hóa ở động vật", q:"Ống tiêu hóa không có nhiều ưu điểm hơn so với túi tiêu hóa", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Về dinh dưỡng và tiêu hóa ở động vật", q:"Hình thức tiêu hóa kết hợp nội bào và ngoại bào thường xảy ra ở động vật đơn bào", options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Về dinh dưỡng và tiêu hóa ở động vật", q:"Ở dạ dày có tiêu hóa cơ học và tiêu hóa hóa học.", options:["Đúng","Sai"], answer:0 },
+
+  /* ========== BÀI 9: HÔ HẤP Ở ĐỘNG VẬT ========== */
+  { type:"mc", q:"Trao đổi khí ở phổi thực chất là",
+    options:["Sự hô hấp trong","Quá trình hô hấp nội bào","Sự hô hấp ngoài","Quá trình thải khí độc"], answer:2 },
+  { type:"mc", q:"Động tác thở của côn trùng được thực hiện nhờ:",
+    options:["Sự nhu động của hệ tiêu hoá.","Sự di chuyển của cơ thể.","Sự co dãn của thành bụng.","Không cần thực hiện động tác thở, không khí vẫn tự lưu thông."], answer:2 },
+  { type:"mc", q:"Ở động vật đơn bào hoặc đa bào có tổ chức thấp trao đổi khí theo hình thức nào sau đây?",
+    options:["Qua bề mặt cơ thể.","Qua hệ mao mạch mang.","Qua hệ thống ống khí.","Qua hệ thống phế nang."], answer:0 },
+  { type:"mc", q:"Các loại thân mềm (trai, ốc) và chân khớp (tôm, cua) sống trong nước có hình thức hô hấp như thế nào?",
+    options:["Hô hấp bằng phổi.","Hô hấp bằng hệ thống ống khí.","Hô hấp qua bề mặt cơ thể.","Hô hấp bằng mang."], answer:3 },
+  { type:"mc", q:"Những nhận định nào sau đây là đúng khi nói về hô hấp ở động vật?\n(1) Tất cả các động vật trên cạn đều trao đổi khí qua phổi.\n(2) Tất cả động vật sống dưới nước đều trao đổi khí qua mang.\n(3) Lưỡng cư vừa trao đổi khí qua bề mặt cơ thể, vừa trao đổi khí qua phổi.\n(4) Chim trao đổi khí qua phổi và hệ thống túi khí.",
+    options:["(1) và (4).","(2) và (3).","(1) và (2).","(3) và (4)."], answer:3 },
+  { type:"mc", q:"Trong các phát biểu về bề mặt trao đổi khí có bao nhiêu phát biểu đúng?\n(1) Bề mặt trao đổi khí rộng.\n(2) Bề mặt trao đổi khí mỏng và ẩm ướt giúp O₂ và CO₂ dễ dàng khuếch tán qua.\n(3) Bề mặt trao đổi khí có nhiều mao mạch và máu có sắc tố hô hấp.\n(4) Có sự chênh lệch nồng độ khí O₂ và CO₂ để các khí đó dễ dàng khuếch tán qua bề mặt trao đổi khí.",
+    options:["1","2","3","4"], answer:3 },
+  { type:"mc", q:"Côn trùng trao đổi khí qua?",
+    options:["Phế nang","Ống khí","Mang","Da"], answer:1 },
+  { type:"mc", q:"Điểm khác nhau về cấu tạo phổi của chim so với động vật trên cạn khác là",
+    options:["phế quản phân nhánh nhiều","có nhiều phế nang","khí quản dài","có nhiều ống khí"], answer:3 },
+  { type:"mc", q:"Vì sao nồng độ O₂ khi thở ra thấp hơn so với hít vào phổi?",
+    options:["Vì một lượng O₂ còn lưu giữ trong phế nang.",
+             "Vì một lượng O₂ còn lưu giữ trong phế quản.",
+             "Vì một lượng O₂ đã sử dụng trong hô hấp ở tế bào.",
+             "Vì một lượng O₂ đã khuếch tán vào máu trước khi ra khỏi phổi."], answer:3 },
+
+  { type:"mc", q:"Trong giờ thực hành, bạn A tiến hành bắt hai con châu chấu và ngâm nước chúng trong hai tư thế như hình bên dưới trong vòng 2 giờ. Giả sử sức sống và khả năng hô hấp của hai con châu chấu là như nhau. Em hãy cho biết sau khi lấy ra, nhận định nào sau đây là đúng?",
+    img: SVG_CHAU_CHAU,
+    options:["Châu chấu trong cốc 1 chết trước","Châu chấu trong cốc 2 chết trước","Cả 2 con chết cùng lúc.","Cả 2 con đều có sức sống ngang nhau"], answer:1 },
+
+  { type:"tf", context:"Mỗi nhận định sau là đúng hay sai khi nói về vai trò của hô hấp ở động vật?", q:"Cung cấp các sản phẩm trung gian cho quá trình đồng hóa các chất.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Mỗi nhận định sau là đúng hay sai khi nói về vai trò của hô hấp ở động vật?", q:"Cung cấp năng lượng cho toàn bộ hoạt động cơ thể.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Mỗi nhận định sau là đúng hay sai khi nói về vai trò của hô hấp ở động vật?", q:"Mang CO₂ từ tế bào đến cơ quan hô hấp.", options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Mỗi nhận định sau là đúng hay sai khi nói về vai trò của hô hấp ở động vật?", q:"Cung cấp O₂ cho tế bào tạo năng lượng.", options:["Đúng","Sai"], answer:0 },
+
+  { type:"tf", context:"Hình sau đây mô tả quá trình trao đổi khí ở côn trùng. Dựa vào hình ảnh em hãy cho biết phát biểu nào đúng, phát biểu nào sai?",
+    img: SVG_HO_HAP_CON_TRUNG,
+    q:"Sự thông khí diễn ra theo trình từ: O₂ ngoài → lỗ thở → ống khí lớn → ống khí tận → ống khí nhỏ → tế bào; CO₂ → ống khí nhỏ → ống khí tận → ống khí lớn → lỗ thở ra ngoài.",
+    options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Hình sau đây mô tả quá trình trao đổi khí ở côn trùng. Dựa vào hình ảnh em hãy cho biết phát biểu nào đúng, phát biểu nào sai?",
+    img: SVG_HO_HAP_CON_TRUNG,
+    q:"Các ống khí thông với bên ngoài thông qua các lỗ thở trên mũi.",
+    options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Hình sau đây mô tả quá trình trao đổi khí ở côn trùng. Dựa vào hình ảnh em hãy cho biết phát biểu nào đúng, phát biểu nào sai?",
+    img: SVG_HO_HAP_CON_TRUNG,
+    q:"Tốc độ vận chuyển khí ở côn trùng nhanh và ít tốn năng lượng hơn do không không cần thông qua hệ tuần hoàn (máu).",
+    options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Hình sau đây mô tả quá trình trao đổi khí ở côn trùng. Dựa vào hình ảnh em hãy cho biết phát biểu nào đúng, phát biểu nào sai?",
+    img: SVG_HO_HAP_CON_TRUNG,
+    q:"Lỗ thở là nơi trực tiếp trao đổi khí O₂ và CO₂ với tế bào theo nguyên lí khếch tán.",
+    options:["Đúng","Sai"], answer:1 },
+
+  /* ========== BÀI 10: TUẦN HOÀN Ở ĐỘNG VẬT ========== */
+  { type:"mc", q:"Tim của người có mấy ngăn?",
+    options:["3","4","2","1"], answer:1 },
+  { type:"mc", q:"Ở sâu bọ, hệ tuần hoàn hở thực hiện chức năng",
+    options:["Vận chuyển chất dinh dưỡng","Vận chuyển các sản phẩm bài tiết","tham gia quá trình vận chuyển khí trong hô hấp","vận chuyển chất dinh dưỡng và các sản phẩm bài tiết"], answer:3 },
+  { type:"mc", q:"Trong hệ tuần hoàn hở, máu chảy trong động mạch dưới áp lực",
+    options:["Cao, Tốc độ máu chảy nhanh","Thấp, tốc độ máu chảy chậm","Thấp, tốc độ máu chảy nhanh","Cao, tốc độ máu chảy chậm"], answer:1 },
+  { type:"mc", q:"Trật tự đúng về đường đi của máu trong hệ tuần hoàn kín là",
+    options:["Tim → Động mạch → tĩnh mạch → mao mạch → tim",
+             "Tim → động mạch → mao mạch → tĩnh mạch → tim",
+             "Tim → mao mạch → động mạch → tĩnh mạch → tim",
+             "Tim → động mạch → mao mạch → động mạch → tim"], answer:1 },
+  { type:"mc", q:"Trong hệ tuần hoàn kín, máu trao đổi chất với các tế bào",
+    options:["qua thành mao mạch","qua thành tĩnh mạch","qua thành động mạch","một cách trực tiếp"], answer:0 },
+  { type:"mc", q:"Trong hệ tuần hoàn hở, máu trao đổi chất với các tế bào",
+    options:["qua thành mao mạch","qua thành tĩnh mạch","qua thành động mạch","một cách trực tiếp."], answer:3 },
+  { type:"mc", q:"Trong các loài sau đây:\n(1) tôm  (2) cá  (3) ốc sên  (4) ếch  (5) trai  (6) bạch tuộc  (7) giun đốt\nHệ tuần hoàn hở có ở những động vật nào?",
+    options:["(1), (3) và (5)","(1), (2) và (3)","(2), (5) và (6)","(3), (5) và (6)"], answer:0 },
+  { type:"mc", q:"Trong hệ tuần hoàn kín, máu chảy trong động mạch dưới áp lực",
+    options:["Cao, tốc độ máu chảy chậm","Thấp, tốc độ máu chảy chậm","Thấp, tốc độ máu chảy nhanh","Cao hoặc trung bình, tốc độ máu chảy nhanh"], answer:3 },
+  { type:"mc", q:"Hệ tuần hoàn kín có ở những động vật nào?\n(1) Tôm  (2) mực ống  (3) ốc sên  (4) ếch  (5) trai  (6) bạch tuộc  (7) giun đốt",
+    options:["(1), (3) và (4)","(5), (6) và (7)","(2), (3) và (5)","(2), (4), (6) và (7)"], answer:3 },
+  { type:"mc", q:"Xét các đặc điểm sau:\n1. Máu được tim bơm vào động mạch và sau đó tràn vào khoang cơ thể\n2. Máu được trộn lẫn với dịch mô tạo thành hỗn hợp máu - dịch mô\n3. Máu chảy trong động mạch dưới áp lực cao hoặc trung bình, tốc độ máu chảy nhanh\n4. Máu tiếp xúc và trao đổi chất trực tiếp với các tế bào, sau đó trở về tim\n5. Máu chảy trong động mạch dưới áp lực thấp, tốc độ máu chảy chậm\n6. Máu được tim bơm vào động mạch và sau đó tràn vào khoang cơ thể\nCó bao nhiêu đặc điểm đúng với hệ tuần hoàn hở?",
+    options:["2","3","4","5"], answer:2 },
+  { type:"mc", q:"Trong các phát biểu sau:\n1. Máu chảy trong động mạch dưới áp lực cao hơn\n2. Tốc độ máu chảy nhanh, máu đi được xa\n3. Máu tiếp xúc và trao đổi chất trực tiếp với các tế bào\n4. Điều hòa phân phối máu đến các cơ quan nhanh\n5. Đáp ứng được nhu cầu trao đổi khí và trao đổi chất cao\nCó bao nhiêu phát biểu đúng về ưu điểm của hệ tuần hoàn kín so với tuần hoàn hở?",
+    options:["2","3","4","5"], answer:2 },
+  { type:"mc", q:"Ở người trưởng thành, mỗi chu kì tim kéo dài",
+    options:["0,1 giây ; trong đó tâm nhĩ co 0,2 giây, tâm thất co 0,3 giây, thời gian dãn chung là 0,5 giây",
+             "0,8 giây ; trong đó tâm nhĩ co 0,1 giây, tâm thất co 0,3 giây, thời gian dãn chung là 0,4 giây",
+             "0,12 giây ; trong đó tâm nhĩ co 0,2 giây, tâm thất co 0,4 giây, thời gian dãn chung là 0,6 giây",
+             "0,6 giây ; trong đó tâm nhĩ co 0,1 giây, tâm thất co 0,4 giây, thời gian dãn chung là 0,6 giây"], answer:1 },
+  { type:"mc", q:"Hệ dẫn truyền tim hoạt động theo trật tự:",
+    options:["Nút xoang nhĩ → tâm nhĩ co → nút nhĩ thất → bó His → mạng Puôckin → tâm thất co",
+             "Nút nhĩ thất → nút xoang nhĩ → tâm nhĩ co → bó His → mạng Puôckin → tâm thất co",
+             "Nút xoang nhĩ → nút nhĩ thất → mạng Puôckin → tâm nhĩ co → bó His → tâm thất co",
+             "Nút xoang nhĩ → nút nhĩ thất → bó His → mạng Puôckin → tâm nhĩ co → tâm thất co"], answer:0 },
+  { type:"mc", q:"Vì sao hệ tuần hoàn của thân mềm và chân khớp được gọi là hệ tuần hoàn hở?",
+    options:["Vì không có mao mạch","Vì có mao mạch","Vì máu chảy trong động mạch dưới áp lực lớn","Vì tốc độ máu chảy nhanh."], answer:0 },
+  { type:"mc", q:"Khi nói về sự thay đổi huyết áp trong hệ mạch, phát biểu nào sau đây đúng?",
+    options:["Huyết áp cao nhất ở động mạch, giảm ở tĩnh mạch và thấp nhất ở mao mạch.",
+             "Huyết áp cao nhất ở động mạch, giảm ở mao mạch và thấp nhất ở tĩnh mạch.",
+             "Huyết áp cao nhất ở động mạch, tĩnh mạch và thấp nhất ở mao mạch.",
+             "Huyết áp cao nhất ở động mạch chủ và giữ ổn định ở tĩnh mạch, mao mạch."], answer:1 },
+
+  /* ===== BÀI 10 - CÂU 16 ===== */
+  { type:"tf", context:"Hình sau đây mô tả đường đi của máu trong hệ tuần hoàn hở. Quan sát và cho biết mệnh đề nào đúng, mệnh đề nào sai?",
+    img: SVG_TUAN_HOAN_HO,
+    q:"[A] là tĩnh mạch, [B] là mao mạch.",
+    options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Hình sau đây mô tả đường đi của máu trong hệ tuần hoàn hở. Quan sát và cho biết mệnh đề nào đúng, mệnh đề nào sai?",
+    img: SVG_TUAN_HOAN_HO,
+    q:"Có một đoạn máu không chảy trong mạch kín.",
+    options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Hình sau đây mô tả đường đi của máu trong hệ tuần hoàn hở. Quan sát và cho biết mệnh đề nào đúng, mệnh đề nào sai?",
+    img: SVG_TUAN_HOAN_HO,
+    q:"Dịch tuần hoàn là máu thuần túy không lẫn dịch mô.",
+    options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Hình sau đây mô tả đường đi của máu trong hệ tuần hoàn hở. Quan sát và cho biết mệnh đề nào đúng, mệnh đề nào sai?",
+    img: SVG_TUAN_HOAN_HO,
+    q:"Dịch tuần hoàn trao đổi chất với tế bào qua mao mạch.",
+    options:["Đúng","Sai"], answer:1 },
+
+  /* ===== BÀI 10 - CÂU 17 (ĐÃ CẬP NHẬT NGUYÊN VĂN TỪ ẢNH) ===== */
+  { type:"tf", context:"Dựa vào bảng số liệu nghiên cứu về sự đáp ứng của hệ tim mạch với sự luyện tập thể dục:",
+    img: TABLE_CAU17,
+    q:"Khi tập luyện thể dục, huyết áp tâm thu của người này được tăng lên và huyết áp tâm trương giảm đi.",
+    options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Dựa vào bảng số liệu nghiên cứu về sự đáp ứng của hệ tim mạch với sự luyện tập thể dục:",
+    img: TABLE_CAU17,
+    q:"Bởi vì cơ thể hoạt động, tim cần gia tăng nhịp để đẩy các chất cần thiết đến với các tế bào nên nhịp tim tăng khi tập luyện thể dục",
+    options:["Đúng","Sai"], answer:0 },
+  { type:"tf", context:"Dựa vào bảng số liệu nghiên cứu về sự đáp ứng của hệ tim mạch với sự luyện tập thể dục:",
+    img: TABLE_CAU17,
+    q:"Áp suất oxy ở tĩnh mạch giảm vì tế bào đã sử dụng ít oxy hơn.",
+    options:["Đúng","Sai"], answer:1 },
+  { type:"tf", context:"Dựa vào bảng số liệu nghiên cứu về sự đáp ứng của hệ tim mạch với sự luyện tập thể dục:",
+    img: TABLE_CAU17,
+    q:"Tập luyện thể dục có thể khiến khoảng huyết áp rộng hơn khiến cho người này dễ đột quỵ.",
+    options:["Đúng","Sai"], answer:1 }
+];
+
+/* ==================== TIỆN ÍCH ==================== */
+const LETTERS = ['A','B','C','D'];
+const $ = s => document.querySelector(s);
+const praise = ["Tuyệt vời!","Bạn giỏi lắm!","Chính xác!","Xuất sắc!","Đúng rồi!"];
+const consoleMsg = [
+  "Không sao đâu, sai để nhớ lâu hơn mà.",
+  "Đừng buồn nhé, câu sau bạn sẽ làm được!",
+  "Cố lên, kiến thức cần thời gian để thấm.",
+  "Sai một câu chưa nói lên điều gì, tiếp tục nào!",
+  "Mỗi lỗi sai là một bước tiến của bạn."
+];
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+/* ==================== XÁO TRỘN ==================== */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function prepareQuiz(){
+  return shuffle(questions).map(q => {
+    if(q.type === 'tf'){
+      return q;
+    }
+    const tagged = q.options.map((text, i) => ({ text, isCorrect: i === q.answer }));
+    const mixed = shuffle(tagged);
+    const newAnswer = mixed.findIndex(o => o.isCorrect);
+    return { ...q, options: mixed.map(o => o.text), answer: newAnswer };
+  });
+}
+
+/* ==================== TRẠNG THÁI ==================== */
+let active = [];
+let idx = 0, score = 0, answered = false, autoTimer = null;
+
+/* ==================== ĐIỀU KHIỂN ==================== */
+function startQuiz(){
+  clearTimeout(autoTimer);
+  active = prepareQuiz();
+  idx = 0; score = 0; answered = false;
+  $('#intro').classList.add('hidden');
+  $('#result').classList.add('hidden');
+  $('#quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = active[idx];
+  answered = false;
+  clearTimeout(autoTimer);
+
+  $('#qCounter').textContent = `Câu ${idx+1} / ${active.length}`;
+  $('#scoreLive').textContent = `Điểm: ${score}`;
+  $('#progressFill').style.width = (idx / active.length * 100) + '%';
+
+  const badge = $('#qTypeBadge');
+  if(q.type === 'tf'){
+    badge.textContent = 'Đúng / Sai';
+    badge.className = 'q-type-badge tf';
+  } else {
+    badge.textContent = 'Trắc nghiệm';
+    badge.className = 'q-type-badge mc';
+  }
+
+  const qt = $('#questionText');
+  if(q.type === 'tf' && q.context){
+    qt.innerHTML = `<div class="q-context">${q.context}</div>${q.q}`;
+    qt.classList.remove('long');
+  } else {
+    qt.textContent = q.q;
+    qt.classList.toggle('long', q.q.length > 150 && !q.img);
+  }
+
+  const imgBox = $('#qImage');
+  if(q.img){
+    imgBox.innerHTML = q.img;
+    imgBox.classList.remove('hidden');
+  } else {
+    imgBox.innerHTML = '';
+    imgBox.classList.add('hidden');
+  }
+
+  const fb = $('#feedback');
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+  fb.removeAttribute('style');
+  $('#nextBtn').classList.add('hidden');
+
+  const box = $('#options');
+  box.innerHTML = '';
+  void box.offsetWidth;
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option';
+    btn.innerHTML = `<span class="badge">${LETTERS[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => choose(i, btn));
+    box.appendChild(btn);
+  });
+  void box.offsetWidth;
+}
+
+function choose(i, btn){
+  if(answered) return;
+  answered = true;
+
+  const q = active[idx];
+  const opts = [...document.querySelectorAll('#options .option')];
+  opts.forEach(o => o.classList.add('disabled'));
+
+  const fb = $('#feedback');
+  const nextBtn = $('#nextBtn');
+  const isLast = idx === active.length - 1;
+  nextBtn.textContent = isLast ? 'Xem kết quả →' : 'Câu tiếp theo →';
+
+  if(i === q.answer){
+    score++;
+    btn.classList.add('correct');
+    $('#scoreLive').textContent = `Điểm: ${score}`;
+    fb.className = 'feedback ok show';
+    fb.innerHTML = `
+      <div class="fb-title">✨ Chính xác!</div>
+      <div class="fb-body">${pick(praise)} Bạn đang làm rất tốt.</div>`;
+    autoTimer = setTimeout(nextQuestion, 1100);
+  } else {
+    btn.classList.add('wrong');
+    opts[q.answer].classList.add('correct');
+    const correctText = q.type === 'tf'
+      ? q.options[q.answer]
+      : `${LETTERS[q.answer]}. ${q.options[q.answer]}`;
+    fb.className = 'feedback no show';
+    fb.innerHTML = `
+      <div class="fb-title">💛 Chưa đúng rồi.</div>
+      <div class="fb-body">${pick(consoleMsg)}</div>
+      <div class="fb-ans">Đáp án đúng: <strong>${correctText}</strong></div>
+      <div class="fb-hint">Sẽ tự chuyển sau 3 giây, hoặc bấm nút bên dưới để đi tiếp ngay.</div>`;
+    autoTimer = setTimeout(nextQuestion, 3000);
+  }
+  nextBtn.classList.remove('hidden');
+}
+
+function nextQuestion(){
+  clearTimeout(autoTimer);
+  idx++;
+  if(idx >= active.length){
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+const resultData = [
+  { min: 90, title: "🏆 Xuất sắc!",   msg: "Bạn đã làm chủ gần như toàn bộ kiến thức. Hãy tự hào về sự chăm chỉ của mình!" },
+  { min: 75, title: "🌟 Rất tốt!",     msg: "Kiến thức của bạn rất vững vàng. Chỉ cần ôn lại vài câu là hoàn hảo!" },
+  { min: 50, title: "💪 Khá tốt!",     msg: "Bạn đã nắm được phần lớn nội dung. Ôn lại những câu sai và thử lại nhé!" },
+  { min: 0,  title: "🌱 Đừng nản nhé!", msg: "Học là một hành trình. Mỗi lần làm lại bạn sẽ tiến bộ hơn. Cố lên!" }
+];
+
+function showResult(){
+  $('#quiz').classList.add('hidden');
+  $('#result').classList.remove('hidden');
+  const total = active.length;
+  const pct = Math.round(score / total * 100);
+  const ring = $('#scoreRing');
+  ring.style.setProperty('--pct', pct);
+  ring.querySelector('.num').textContent = pct + '%';
+  const data = resultData.find(d => pct >= d.min);
+  $('#resultTitle').textContent = data.title;
+  $('#resultMsg').textContent = data.msg;
+  $('#resultScore').textContent = `${score}/${total}`;
+}
+
+$('#startBtn').addEventListener('click', startQuiz);
+$('#retryBtn').addEventListener('click', startQuiz);
+$('#resetBtn').addEventListener('click', () => { clearTimeout(autoTimer); startQuiz(); });
+$('#nextBtn').addEventListener('click', () => { clearTimeout(autoTimer); nextQuestion(); });
+
+$('#intro').classList.remove('hidden');
+</script>
+</body>
+</html>
